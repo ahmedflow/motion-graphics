@@ -15,13 +15,22 @@ Follow these steps in order. Each step has a reason; don't skip the checkpoints 
 
 Two choices always belong to the user and must be asked every time, even when you could guess a good answer: **the style reference** (step 2 — do they pick it on whatships or should you?) and **the music** (step 3). Users have been unhappy when these were decided for them. The flip side matters just as much: when the user answers "you choose", that *is* their decision — pick the best option yourself, say in one line what you picked, and move on without asking again.
 
-**Ask the opening questions all at once, at the very start** — right after you start the setup script, before any research. A user was annoyed when the voiceover question came up later, in a second round. A question tool shows at most 4 questions per call, so the first call is always these four:
-1. **Style reference** — pick it themselves on whatships, or you pick (step 2)
-2. **Music** — the 3 feels that fit the idea best (from calm / upbeat / lo-fi / minimal tech / cinematic / none) **plus "I have my own music"** as the 4th option. The user can also type any other feel under "Other".
-3. **Format + length** — 9:16 · 16:9 · 1:1, ~30 s by default
-4. **Voiceover** — none (text + music) / they record it / AI voice (step 3)
+**Ask the opening questions all at once, at the very start** — right after you start the setup script, before any research. A user was annoyed when the voiceover question came up later, after research had started. A question tool shows at most 4 questions per call, so the opening is two calls sent back to back, with nothing in between. **The first call is always these four, in this order — length first, then the size:**
+1. **Length** — exactly these four options: **30 seconds** · **1 minute** · **2 minutes** · **4 minutes**. The user can type another length under "Other".
+2. **Size (aspect ratio)** — **9:16 vertical** (1080×1920 — Reels, TikTok, Shorts, Stories) · **16:9 horizontal** (1920×1080 — YouTube, presentations) · **1:1 square** (1080×1080 — feed posts) · **4:5 portrait** (1080×1350 — Instagram / X feed).
+3. **Style reference** — pick it themselves on whatships, or you pick (step 2)
+4. **Music** — the 3 feels that fit the idea best (from calm / upbeat / lo-fi / minimal tech / cinematic / none) **plus "I have my own music"** as the 4th option. The user can also type any other feel under "Other".
 
-Straight after it, if they chose a feel, a second call with **how to choose the track** (you pick / show me options). If they chose "I have my own music", skip that call: ask them to send the file or its path, or tell them the exact folder and file name to drop it into (`public/<project>/music.mp3`). Nothing else goes in these rounds: don't ask about the brand's logo or identity (see "Real brands" in step 3); ask about the storyboard only in step 4.
+Straight after it, the second call:
+- **Voiceover** — none (text + music) / they record it / AI voice (step 3)
+- **How to choose the track** (you pick / show me options) — only if they chose a feel. If they chose "I have my own music", leave this question out: ask them to send the file or its path, or tell them the exact folder and file name to drop it into (`public/<project>/music.mp3`).
+
+Nothing else goes in these rounds: don't ask about the brand's logo or identity (see "Real brands" in step 3); ask about the storyboard only in step 4.
+
+**The length and size answers bind the whole build:**
+- Set the `<Composition>` in `src/Root.tsx` to the chosen size (`width`/`height`) and `durationInFrames = seconds × FPS`, and lay out every board for that frame — not 1080×1920 by habit. Keep text inside the safe area of that format (for 16:9 and 1:1 rethink the layout: side-by-side compositions instead of tall stacks).
+- The numbers in this skill that say "≈30 s" (photo budget, number of sound effects, scenes) are per 30 seconds — **scale them with the length**. Rough guide: 30 s ≈ 6–9 scenes · 1 min ≈ 12–16 · 2 min ≈ 22–30 · 4 min ≈ 40–55, so a longer video needs a structure (chapters / sections with a recurring title card or progress marker) and enough variety that no creative move or transition repeats too often (the "no transition more than twice" rule becomes "no more than twice per 30 s").
+- For 2 and 4 minutes, warn in one line that rendering takes longer, and render stills per section before the full render. With a voiceover, the voice's real length wins over the chosen length (± a few seconds); tell the user if the script you write would run much longer or shorter than what they chose, and size the script for it (roughly 2.3–2.6 spoken words per second in Arabic or English).
 
 **Voiceover first, then the video.** If the user answers "they record it" or "AI voice", or says at any point that they have (or will make) a voiceover, the order is fixed: **script → the user makes the audio → you build the video from the audio** (step 3b). Never build on guessed timings and retime to the voice afterwards: a user's video had to squeeze a scene to catch up with the narration and they called it "finished strangely fast". While you wait for the audio, keep doing everything that doesn't depend on timing (setup, reference, logo, music, 21st.dev components, assets), but don't storyboard the timing or build scenes.
 
@@ -66,10 +75,8 @@ The reference is about **motion language and polish**, not content. Borrow how i
 
 ### 3. Get the idea
 
-The format, voiceover and music questions were already asked in the opening round. Beyond those, ask only what you can't infer:
+The length, size, voiceover and music questions were already asked in the opening round — don't ask them again. Beyond those, ask only what you can't infer:
 - Topic / message and the target audience
-- Format: 9:16 reel (1080×1920, default), 16:9 (1920×1080) or 1:1
-- Length (default 20–40 s)
 - Language of on-screen text (Arabic needs RTL handling — see `references/motion-craft.md`)
 - Voiceover: user records it, AI voice (e.g. ElevenLabs), or none (text + music only). With a voiceover, follow step 3b before anything is timed or built.
 - **Music — always ask, never assume.** Every video deserves its own soundtrack, so don't silently reuse the music from an earlier project or example. Ask (in the user's language; use a question tool if you have one):
@@ -110,7 +117,7 @@ Rules that come from users rejecting finished videos — one for being "just tex
 - **Photos are an accent, used on purpose.** Put a real photo only where the idea needs proof that a graphic can't give — a real person, a real place, a historical moment, a real object, a "this actually happened" beat. Ask for every photo: "does this scene lose its meaning without it?" If not, draw it.
 - **Decide the photo budget yourself from the idea, before the storyboard.** This is your call, never the user's: **don't ask about it — no question, no options, nothing they have to answer.** Just state it in one line above the storyboard table (e.g. "about 2 photos — the topic is a concept, so the rest is graphics"); the user can still change it when they review the storyboard.
 
-  | Kind of idea | Photos (≈30 s video) |
+  | Kind of idea | Photos (per ≈30 s — multiply for longer videos) |
   |---|---|
   | Concept / social / explainer / tips (fear of AI, saving money, productivity, how something works) | **0–3**, each tied to one specific beat |
   | Product / app launch | 0–2 — the product's own screens/UI carry it |
@@ -118,7 +125,7 @@ Rules that come from users rejecting finished videos — one for being "just tex
 
   If the user asks for more or fewer photos on their own, the user wins.
 - **No filler.** Don't invent interfaces (chat boxes, notification lists, dashboards) or add decorative stock photos to fill a scene. UI only when the line is literally about using a product. People drawn in a consistent designed vector style are fine in graphic scenes; grey placeholder avatars are not.
-- **Every scene gets its own creative motion idea and its own transition**, chosen from the toolbox in `references/motion-craft.md` (§10–11). No transition type may appear more than twice in a video, and slides/pans may be at most a third of all transitions.
+- **Every scene gets its own creative motion idea and its own transition**, chosen from the toolbox in `references/motion-craft.md` (§10–11). No transition type may appear more than twice per 30 s of video, and slides/pans may be at most a third of all transitions.
 - Build an emotional arc that the visuals show (e.g. tension → turn → hope), not only the captions.
 
 **Ask first who writes it.** Before writing anything, ask (as a choice): "Shall I write the storyboard, or would you like to write it yourself?" If they write it, take theirs as the plan (and only suggest additions if a line has no visual).
@@ -166,7 +173,7 @@ Read `references/motion-craft.md` before writing scenes — it holds the rules t
 
 Before timing the scenes, run `scripts/music-energy.mjs` on the chosen track and put the story's turn on one of its hits (`references/audio.md`).
 
-Sound: the music carries the video, and sound effects help explain it — plan them in the storyboard's **Sound** column: about 6–12 in a 30 s reel, each tied to an action the viewer sees and chosen for its meaning (pop = appears, check = done, thud = lands, shimmer = idea, riser = tension into a cut…). Use the generated palette, build a custom sound when the idea needs one, or take a library sound when realism matters. Keep them soft and spaced (≥0.4 s apart, one sound per group, never on a musical hit, no default ending sound). Details in `references/audio.md`.
+Sound: the music carries the video, and sound effects help explain it — plan them in the storyboard's **Sound** column: about 6–12 per 30 s of video, each tied to an action the viewer sees and chosen for its meaning (pop = appears, check = done, thud = lands, shimmer = idea, riser = tension into a cut…). Use the generated palette, build a custom sound when the idea needs one, or take a library sound when realism matters. Keep them soft and spaced (≥0.4 s apart, one sound per group, never on a musical hit, no default ending sound). Details in `references/audio.md`.
 
 ### 7. Check, render, deliver
 
