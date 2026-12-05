@@ -13,7 +13,7 @@
 
 1. **User records it** — best for dialects. Ask for a quiet room, phone is fine, ~1 s silence between sentences.
 2. **AI voice (ElevenLabs etc.)** — the user generates it with their own account; you never handle their API key unless they put it in a `.env` themselves.
-3. **No voice** — text + music.
+3. **No voice** — on-screen text + sound effects.
 
 Never imitate a real person's voice.
 
@@ -51,6 +51,6 @@ Never imitate a real person's voice.
      </Sequence>
    ))}
    ```
-   Gaps of 0.3–1.2 s between sentences sound natural under music; keep the video's total length in check (≈ voice length + a few seconds).
+   Gaps of 0.3–1.2 s between sentences sound natural; keep the video's total length in check (≈ voice length + a few seconds).
 5. In code: start the voice ~0.5 s in (`<Sequence from={T(0)}>`), define `T(sec)` → frame, and name a constant per phrase. Every caption and every scene beat references those constants, so changing a timing moves everything consistently.
 6. Each caption shows the phrase's key words (not necessarily the whole sentence) from its start until the next phrase starts.

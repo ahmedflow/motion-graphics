@@ -33,11 +33,11 @@
 
 1. ينزّل Remotion والأدوات اللي يحتاجها، ويتأكد إنها تشتغل.
 2. يعطيك رابط **https://whatships.com** تختار منه فيديو يعجبك ستايله، ويحلل حركته فريم بفريم.
-3. يسألك من البداية، وبدفعة وحدة: أول شي **مدة المقطع** (30 ثانية، دقيقة، دقيقتين، 4 دقايق)، بعدها **مقاس المقطع** (طولي 9:16، عرضي 16:9، مربع 1:1، أو 4:5)، وبعدها الستايل وإحساس الموسيقى والفويس أوفر. وبعدين ياخذ منك الفكرة.
+3. يسألك من البداية، وبدفعة وحدة: أول شي **مدة المقطع** (30 ثانية، دقيقة، دقيقتين، 4 دقايق)، بعدها **مقاس المقطع** (طولي 9:16، عرضي 16:9، مربع 1:1، أو 4:5)، وبعدها الستايل والفويس أوفر (بدون فويس، تسجّله بنفسك، أو صوت ذكاء اصطناعي). ما يسألك عن الموسيقى: المقطع يطلع بدونها إلا إذا طلبتها. وبعدين ياخذ منك الفكرة.
 4. يسألك مين يكتب الستوري بورد. لو قلت له "اكتبه أنت"، يكتبه ويعرضه عليك ويكمل التنفيذ على طول بدون ما يرجع يسألك عن رأيك (وتقدر توقفه وتطلب تعديل في أي وقت).
 5. لو الفيديو عن براند حقيقي، يجيب **الشعار الرسمي** وألوانه بنفسه حتى لو ما أعطيته، وما يصمم شعار من الصفر. وبعدين يجيب كومبوننتات من **21st.dev**، ويدور على صور وشعارات حقيقية مرخّصة من Wikimedia. وما ينزّل أي ملف إلا بعد موافقتك.
 6. **إذا فيه فويس أوفر:** يكتب لك السكربت أول (وإذا صوت ذكاء اصطناعي يجهزه لك بالتاقات)، وتسوي أنت الفويس أوفر وترسله، أو ترسل الفويس اللي عندك من البداية. بعدها يبني الفيديو على توقيت الصوت، وكل مشهد ياخذ وقته كامل بدون ما ينضغط عشان يلحق الصوت.
-7. يبني الفيديو بحركة كاميرا سلسة وبدون blur، مع موسيقى ومؤثرات صوتية قليلة.
+7. يبني الفيديو بحركة كاميرا سلسة وبدون blur، مع مؤثرات صوتية قليلة وبدون موسيقى (إلا إذا طلبتها).
 8. يرندر لقطات ثابتة يشيك عليها، وبعدها يرندر الفيديو ويرسله لك. وبعد كذا تعدلون مع بعض.
 
 **وين ينحفظ كل شي؟** المشروع والفيديو النهائي ينحفظون في المجلد اللي فتحت منه الجلسة. إذا كان مجلدك متزامن مع OneDrive أو Dropbox أو iCloud أو Google Drive، ينحفظ كود المشروع في `C:Projects` (أو `~/Projects` على ماك ولينكس) عشان ما يعلّق جهازك، والفيديو النهائي يبقى في مجلدك.
@@ -57,7 +57,7 @@
 
 ## English
 
-**motion-graphics-remotion** is a Claude skill for making professional motion-graphics videos in code with [Remotion](https://www.remotion.dev): it installs everything, lets you pick a style reference from [whatships.com](https://whatships.com), takes your idea, pulls UI components from [21st.dev](https://21st.dev), finds licensed real images on Wikimedia Commons (asking before every download), syncs to your voiceover, moves a camera across one world canvas, adds a synthesized music bed with minimal SFX, and renders an MP4.
+**motion-graphics-remotion** is a Claude skill for making professional motion-graphics videos in code with [Remotion](https://www.remotion.dev): it installs everything, lets you pick a style reference from [whatships.com](https://whatships.com), takes your idea, pulls UI components from [21st.dev](https://21st.dev), finds licensed real images on Wikimedia Commons (asking before every download), syncs to your voiceover, moves a camera across one world canvas, adds minimal SFX (no music unless you ask for it), and renders an MP4.
 
 **Install**
 - Claude (web / desktop): open `motion-graphics-remotion.skill` → **Save skill** (or Settings → Capabilities → Skills → upload).

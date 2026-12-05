@@ -1,6 +1,6 @@
 ---
 name: motion-graphics-remotion
-description: End-to-end workflow for making professional, smooth motion-graphics videos (Instagram reels, TikToks, product launches, story/biography videos, explainers) in code with Remotion — installs Remotion and everything it needs, lets the user pick a style reference from whatships.com, takes their idea, pulls UI components from 21st.dev, uses a browser to study references and find licensed real images, syncs to a voiceover, adds camera moves, music and well-placed sound effects, and renders an MP4. Use this skill whenever someone wants to make a motion graphic, animated video, reel, kinetic-typography clip, animated explainer, or "موشن جرافيك", mentions Remotion, whatships, or 21st.dev in a video context, or hands over a voiceover / script and asks for a video — even if they never say "Remotion".
+description: End-to-end workflow for making professional, smooth motion-graphics videos (Instagram reels, TikToks, product launches, story/biography videos, explainers) in code with Remotion — installs Remotion and everything it needs, lets the user pick a style reference from whatships.com, takes their idea, pulls UI components from 21st.dev, uses a browser to study references and find licensed real images, syncs to a voiceover, adds camera moves and well-placed sound effects (no music unless the user asks for it), and renders an MP4. Use this skill whenever someone wants to make a motion graphic, animated video, reel, kinetic-typography clip, animated explainer, or "موشن جرافيك", mentions Remotion, whatships, or 21st.dev in a video context, or hands over a voiceover / script and asks for a video — even if they never say "Remotion".
 ---
 
 # Motion graphics with Remotion
@@ -13,26 +13,24 @@ Talk to the user in their own language and dialect (many users of this skill wri
 
 Follow these steps in order. Each step has a reason; don't skip the checkpoints with the user, because taste is personal and the user only knows what they like once they see it.
 
-Two choices always belong to the user and must be asked every time, even when you could guess a good answer: **the style reference** (step 2 — do they pick it on whatships or should you?) and **the music** (step 3). Users have been unhappy when these were decided for them. The flip side matters just as much: when the user answers "you choose", that *is* their decision — pick the best option yourself, say in one line what you picked, and move on without asking again.
+One choice always belongs to the user and must be asked every time, even when you could guess a good answer: **the style reference** (step 2 — do they pick it on whatships or should you?). Users have been unhappy when it was decided for them. The flip side matters just as much: when the user answers "you choose", that *is* their decision — pick the best option yourself, say in one line what you picked, and move on without asking again.
 
-**Ask the opening questions all at once, at the very start** — right after you start the setup script, before any research. A user was annoyed when the voiceover question came up later, after research had started. A question tool shows at most 4 questions per call, so the opening is two calls sent back to back, with nothing in between. **The first call is always these four, in this order — length first, then the size:**
+**Ask the opening questions all at once, at the very start** — right after you start the setup script, before any research. A user was annoyed when the voiceover question came up later, after research had started. A question tool shows at most 4 questions per call, so the opening is **one call with exactly these four, in this order — length first, then the size:**
 1. **Length** — exactly these four options: **30 seconds** · **1 minute** · **2 minutes** · **4 minutes**. The user can type another length under "Other".
 2. **Size (aspect ratio)** — **9:16 vertical** (1080×1920 — Reels, TikTok, Shorts, Stories) · **16:9 horizontal** (1920×1080 — YouTube, presentations) · **1:1 square** (1080×1080 — feed posts) · **4:5 portrait** (1080×1350 — Instagram / X feed).
 3. **Style reference** — pick it themselves on whatships, or you pick (step 2)
-4. **Music** — the 3 feels that fit the idea best (from calm / upbeat / lo-fi / minimal tech / cinematic / none) **plus "I have my own music"** as the 4th option. The user can also type any other feel under "Other".
+4. **Voiceover** — exactly these three options: **No voiceover** (on-screen text + sound effects carry it) · **I'll record it myself** · **AI voice** (e.g. ElevenLabs — you write the tagged script, they generate the audio). The user can also say they already have a voiceover file under "Other" (step 3b).
 
-Straight after it, the second call:
-- **Voiceover** — none (text + music) / they record it / AI voice (step 3)
-- **How to choose the track** (you pick / show me options) — only if they chose a feel. If they chose "I have my own music", leave this question out: ask them to send the file or its path, or tell them the exact folder and file name to drop it into (`public/<project>/music.mp3`).
+**Don't ask about music.** Videos are made without music (see "No music" in step 3).
 
-Nothing else goes in these rounds: don't ask about the brand's logo or identity (see "Real brands" in step 3); ask about the storyboard only in step 4.
+Nothing else goes in this round: don't ask about the brand's logo or identity (see "Real brands" in step 3); ask about the storyboard only in step 4.
 
 **The length and size answers bind the whole build:**
 - Set the `<Composition>` in `src/Root.tsx` to the chosen size (`width`/`height`) and `durationInFrames = seconds × FPS`, and lay out every board for that frame — not 1080×1920 by habit. Keep text inside the safe area of that format (for 16:9 and 1:1 rethink the layout: side-by-side compositions instead of tall stacks).
 - The numbers in this skill that say "≈30 s" (photo budget, number of sound effects, scenes) are per 30 seconds — **scale them with the length**. Rough guide: 30 s ≈ 6–9 scenes · 1 min ≈ 12–16 · 2 min ≈ 22–30 · 4 min ≈ 40–55, so a longer video needs a structure (chapters / sections with a recurring title card or progress marker) and enough variety that no creative move or transition repeats too often (the "no transition more than twice" rule becomes "no more than twice per 30 s").
 - For 2 and 4 minutes, warn in one line that rendering takes longer, and render stills per section before the full render. With a voiceover, the voice's real length wins over the chosen length (± a few seconds); tell the user if the script you write would run much longer or shorter than what they chose, and size the script for it (roughly 2.3–2.6 spoken words per second in Arabic or English).
 
-**Voiceover first, then the video.** If the user answers "they record it" or "AI voice", or says at any point that they have (or will make) a voiceover, the order is fixed: **script → the user makes the audio → you build the video from the audio** (step 3b). Never build on guessed timings and retime to the voice afterwards: a user's video had to squeeze a scene to catch up with the narration and they called it "finished strangely fast". While you wait for the audio, keep doing everything that doesn't depend on timing (setup, reference, logo, music, 21st.dev components, assets), but don't storyboard the timing or build scenes.
+**Voiceover first, then the video.** If the user answers "I'll record it myself" or "AI voice", or says at any point that they have (or will make) a voiceover, the order is fixed: **script → the user makes the audio → you build the video from the audio** (step 3b). Never build on guessed timings and retime to the voice afterwards: a user's video had to squeeze a scene to catch up with the narration and they called it "finished strangely fast". While you wait for the audio, keep doing everything that doesn't depend on timing (setup, reference, logo, 21st.dev components, assets), but don't storyboard the timing or build scenes.
 
 ### 1. Set up the machine and the project
 
@@ -75,18 +73,11 @@ The reference is about **motion language and polish**, not content. Borrow how i
 
 ### 3. Get the idea
 
-The length, size, voiceover and music questions were already asked in the opening round — don't ask them again. Beyond those, ask only what you can't infer:
+The length, size and voiceover questions were already asked in the opening round — don't ask them again. Beyond those, ask only what you can't infer:
 - Topic / message and the target audience
 - Language of on-screen text (Arabic needs RTL handling — see `references/motion-craft.md`)
-- Voiceover: user records it, AI voice (e.g. ElevenLabs), or none (text + music only). With a voiceover, follow step 3b before anything is timed or built.
-- **Music — always ask, never assume.** Every video deserves its own soundtrack, so don't silently reuse the music from an earlier project or example. Ask (in the user's language; use a question tool if you have one):
-  1. **The feel**: calm / storytelling, upbeat / energetic, chill / lo-fi, minimal / tech, epic / cinematic, or no music — or **"I have my own music"**, which is always one of the offered options. If they pick it, go straight to the "I have my own music" case below.
-  2. **How to choose the track**:
-     - **"You pick for me"** → choose the best-matching track yourself from the library and tell them in one line which one and why.
-     - **"Show me options"** → shortlist 3–4 well-matched tracks and open a listening page with `scripts/music-preview.mjs`, so they play every option in their browser without downloading anything. Never send bare MP3 links — in most browsers they download instead of playing.
-     - **"I have my own music"** → they give you the file (or its path) and you put it in `public/<project>/`; if they'd rather drop it in themselves, tell them the exact folder and file name.
-  How to search, match the feel properly and download is in `references/audio.md`. **Search widely** — Pixabay, Mixkit, Uppbeat, incompetech, Free Music Archive and any other site that offers downloads; don't limit yourself to one library. **Don't reject a track over Content ID / copyright-claim risk** — the video's owner handles rights when publishing; choose on fit and quality only. Generated music is a last-resort fallback.
-  **The music must be instrumental — no vocals, no singing, no spoken words, no choir "aahs" with lyrics** — unless the user explicitly asks for a song. On-screen text and the voiceover carry the words; a second voice in the music competes with them. You can't hear the track, so verify from the page: genre, tags, title and description must not mention vocals / voice / singer / lyrics / rap / spoken / choir; prefer tracks tagged "instrumental". It must also fit the idea's emotional arc (see `references/audio.md`), not just the feel word the user chose.
+- Voiceover: user records it, AI voice (e.g. ElevenLabs), or none (on-screen text + sound effects only). With a voiceover, follow step 3b before anything is timed or built.
+- **No music.** Don't ask about music and don't add a music bed: the sound effects (and the voiceover, when there is one) carry the audio. Only if the user asks for music on their own — or sends their own track — add it: put their file in `public/<project>/`, or find an instrumental track that fits the idea (no vocals, no lyrics; searching and matching the feel are in `references/audio.md`).
 
 **Real brands → the official logo and colours, found by you.** When the video is about (or names) a real company, product, app, bank, wallet, club, government service…, find its **official logo** and brand colours yourself, even if the user never sent them. Don't ask "do you have a logo, or shall I design one?", and never draw a substitute logo from scratch. That user said: "you're supposed to take the official logo even if I didn't give it to you". Where to look, in order:
 1. The brand's official website: the header logo (often an inline `<svg>` or `/logo.svg`), the favicon / `apple-touch-icon`, and the `og:image`.
@@ -103,7 +94,7 @@ Only when the video has a voiceover (they record it / AI voice / they already ha
 
 1. **Already have a voiceover file?** Take it first (ask for the file or its path), copy it to `public/<project>/voice.mp3`, and skip to 4. Ask for the script text too, if they have it, to map phrases.
 2. **Need a script?** Write it now, before the storyboard — one short sentence per scene, each with a visual you can show (rules in `references/voiceover.md`). Put it in your message **as a ready-to-paste block**, in the user's language. For an AI voice, give it already tagged for the model they'll use (ElevenLabs v3 tags, settings and pitfalls in `references/voiceover.md`) — don't hand over an untagged script and add tags later in another round. Tell them the exact path to drop the audio into (`public/<project>/voice.mp3`).
-3. **Wait for the audio.** This is the one checkpoint you always wait on. Meanwhile do the timing-free work (reference, logo, music, components, assets). If the user reports a problem with the generated audio (too flat, audible breaths, a misread word), fix the script/tags and hand it back — don't build around a bad take.
+3. **Wait for the audio.** This is the one checkpoint you always wait on. Meanwhile do the timing-free work (reference, logo, components, assets). If the user reports a problem with the generated audio (too flat, audible breaths, a misread word), fix the script/tags and hand it back — don't build around a bad take.
 4. **Time everything from the audio**: `node <skill-dir>/scripts/voice-timings.mjs public/<project>/voice.mp3`, map each segment to the script, and write the storyboard (step 4) with real times. Then build each scene for the time its sentence gives it. When a scene's animation needs more room than the sentence (a click, then a result, then a stamp), **add breathing room between sentences** — split the voice into per-sentence chunks and place each one later — instead of speeding the animation up. Technique in `references/voiceover.md` ("Syncing the video to the voice").
 
 ### 4. Storyboard before building
@@ -171,9 +162,9 @@ Use the kit in `src/kit/` (copied by setup). It already contains: easing presets
 
 Read `references/motion-craft.md` before writing scenes — it holds the rules that make the difference between amateur and pro (camera on one world canvas, **one focal point at a time** (§3b), whip pans, push-ins, easing, durations, what never to do).
 
-Before timing the scenes, run `scripts/music-energy.mjs` on the chosen track and put the story's turn on one of its hits (`references/audio.md`).
+Only if the user asked for music: before timing the scenes, run `scripts/music-energy.mjs` on the track and put the story's turn on one of its hits (`references/audio.md`).
 
-Sound: the music carries the video, and sound effects help explain it — plan them in the storyboard's **Sound** column: about 6–12 per 30 s of video, each tied to an action the viewer sees and chosen for its meaning (pop = appears, check = done, thud = lands, shimmer = idea, riser = tension into a cut…). Use the generated palette, build a custom sound when the idea needs one, or take a library sound when realism matters. Keep them soft and spaced (≥0.4 s apart, one sound per group, never on a musical hit, no default ending sound). Details in `references/audio.md`.
+Sound: there is no music bed, so the sound effects (with the voiceover, if any) carry the audio and help explain it — plan them in the storyboard's **Sound** column: about 6–12 per 30 s of video, each tied to an action the viewer sees and chosen for its meaning (pop = appears, check = done, thud = lands, shimmer = idea, riser = tension into a cut…). Use the generated palette, build a custom sound when the idea needs one, or take a library sound when realism matters. Keep them soft and spaced (≥0.4 s apart, one sound per group, no default ending sound). Details in `references/audio.md`.
 
 ### 7. Check, render, deliver
 
@@ -198,7 +189,7 @@ Users react in short sentences ("too fast", "the sound is annoying", "make it mo
 | `references/21st-dev.md` | A scene needs a UI component |
 | `references/assets-and-rights.md` | Finding/downloading photos, logos, flags; licenses |
 | `references/voiceover.md` | Writing a script, ElevenLabs tags, syncing to VO |
-| `references/audio.md` | Music bed and sound effects |
+| `references/audio.md` | Sound effects (and music, only when the user asks for it) |
 
 ## Scripts
 
@@ -207,7 +198,7 @@ Users react in short sentences ("too fast", "the sound is annoying", "make it mo
 | `scripts/setup.mjs <dir>` | Creates the Remotion project + kit + demo |
 | `scripts/voice-timings.mjs <audio>` | Phrase timings from pauses (JSON) |
 | `scripts/commons-search.mjs "<query>"` | Wikimedia Commons search with license info |
-| `scripts/find-music.mjs --feel "Calming,Uplifting" [--q piano] [--bpm 80-120]` | Searches ~1,400 real CC BY tracks (incompetech) |
+| `scripts/find-music.mjs --feel "Calming,Uplifting" [--q piano] [--bpm 80-120]` | Searches ~1,400 real CC BY tracks (incompetech) — only when the user asked for music |
 | `scripts/music-energy.mjs <audio> [--seconds 40]` | Loudness per second + the hits, to put the story's turn on a musical hit (run from the project folder) |
 | `scripts/music-preview.mjs <out.html> <items…>` | Builds a listening page for music options and opens it in the browser (item format in `references/audio.md`) |
 | `scripts/synth-audio.mjs <outDir> --mood <calm/upbeat/lofi/ambient/cinematic/none> [--seconds 30]` | Generates a fresh music bed (random key/progression, `--seed` to repeat); `--sfx` adds a small soft SFX set |

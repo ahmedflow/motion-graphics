@@ -1,8 +1,8 @@
 # Music and sound effects
 
-## First: ask which music
+## First: no music by default
 
-Never pick the music silently, and never copy the soundtrack of a previous project or example. Ask (step 3 of SKILL.md) for the **feel** and **how to choose**: "you pick for me", "show me options", or "I have my own music".
+Videos are made **without music** — don't ask about it and don't add a music bed; the sound effects (below) and the voiceover carry the audio. Everything about music in this file applies **only when the user asks for music on their own** (or sends their own track). Then never copy the soundtrack of a previous project or example: use their file, or find a track that fits the idea as described here.
 
 ## Matching the feel — this is where it usually goes wrong
 

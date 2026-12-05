@@ -106,7 +106,7 @@ Long soft cross-fade (22 frames, IN_OUT) + slight scale 1 → 1.05. Keep a singl
 - A UI component that types the prompt, a mouse that clicks send.
 - Real logos at the moment they're named.
 - Continuity devices (timeline the camera follows, a curve that reappears at the end).
-- Smooth 60 fps, calm music bed under the voice.
+- Smooth 60 fps, soft sound effects tied to what moves.
 
 ## 10. Creative motion toolbox — use a different idea in every scene
 
